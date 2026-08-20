@@ -1,69 +1,204 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import {
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  Tooltip,
+} from "recharts";
+
+const generationData = [
+  { name: "Successful", value: 993 },
+  { name: "Failed", value: 7 },
+];
+
+const providerData = [
+  { name: "OpenRouter", value: 993 },
+];
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="dashboard">
+      <header className="header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Overview of your article generation statistics</p>
+        </div>
+
+        <div className="date-filters">
+          <button className="active">Today</button>
+          <button>7 Days</button>
+          <button>30 Days</button>
+          <button>All Time</button>
+        </div>
+      </header>
+
+      <section className="stats-grid">
+        <StatCard
+          title="Informative"
+          value="1,284"
+          subtitle="Total informative articles"
+          className="purple"
         />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+        <StatCard
+          title="Amazon"
+          value="0"
+          subtitle="Amazon articles generated"
+          className="orange"
+        />
+
+        <StatCard
+          title="Total Articles"
+          value="1,284"
+          subtitle="All generated articles"
+          className="blue"
+        />
+      </section>
+
+      <section className="charts-grid">
+        <div className="chart-card">
+          <div className="card-header">
+            <div>
+              <h2>Generation Success</h2>
+              <p>Successful vs failed generations</p>
+            </div>
+          </div>
+
+          <div className="chart-content">
+            <div className="donut">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={generationData}
+                    dataKey="value"
+                    nameKey="name"
+                    innerRadius={65}
+                    outerRadius={90}
+                    paddingAngle={3}
+                  >
+                    <Cell />
+                    <Cell />
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+
+              <div className="donut-center">
+                <strong>99.3%</strong>
+                <span>Success</span>
+              </div>
+            </div>
+
+            <div className="legend">
+              <div>
+                <span className="dot success" />
+                <span>Successful</span>
+                <strong>993</strong>
+              </div>
+
+              <div>
+                <span className="dot failed" />
+                <span>Failed</span>
+                <strong>7</strong>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="chart-card">
+          <div className="card-header">
+            <div>
+              <h2>AI Provider</h2>
+              <p>Articles generated by provider</p>
+            </div>
+          </div>
+
+          <div className="chart-content">
+            <div className="donut">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={providerData}
+                    dataKey="value"
+                    nameKey="name"
+                    innerRadius={65}
+                    outerRadius={90}
+                  >
+                    <Cell />
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+
+              <div className="donut-center">
+                <strong>993</strong>
+                <span>Articles</span>
+              </div>
+            </div>
+
+            <div className="legend">
+              <div>
+                <span className="dot provider" />
+                <span>OpenRouter</span>
+                <strong>993</strong>
+              </div>
+            </div>
+          </div>
         </div>
-      </main>
+      </section>
+
+      <section className="bottom-card">
+        <div className="card-header">
+          <div>
+            <h2>Statistics</h2>
+            <p>Overall article generation performance</p>
+          </div>
+        </div>
+
+        <div className="bottom-stats">
+          <div>
+            <span>Total Generated</span>
+            <strong>1,284</strong>
+          </div>
+
+          <div>
+            <span>Successful</span>
+            <strong>993</strong>
+          </div>
+
+          <div>
+            <span>Failed</span>
+            <strong>7</strong>
+          </div>
+
+          <div>
+            <span>Success Rate</span>
+            <strong>99.3%</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function StatCard({
+  title,
+  value,
+  subtitle,
+  className,
+}: {
+  title: string;
+  value: string;
+  subtitle: string;
+  className: string;
+}) {
+  return (
+    <div className={`stat-card ${className}`}>
+      <span>{title}</span>
+      <strong>{value}</strong>
+      <p>{subtitle}</p>
     </div>
   );
 }
